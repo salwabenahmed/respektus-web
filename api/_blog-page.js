@@ -28,10 +28,25 @@ function articleContentHtml(text) {
       return `<h2>${escapeHtml(t.slice(2, -2))}</h2>`;
     }
     const inline = t.split(/(\*\*[^*]+\*\*)/g)
-      .map(p => (p.startsWith('**') && p.endsWith('**')) ? `<strong>${escapeHtml(p.slice(2, -2))}</strong>` : escapeHtml(p))
+      .map(p => (p.startsWith('**') && p.endsWith('**')) ? `<strong>${linkify(escapeHtml(p.slice(2, -2)))}</strong>` : linkify(escapeHtml(p)))
       .join('');
     return `<p>${inline}</p>`;
   }).filter(Boolean).join('\n');
+}
+
+// Rend cliquables les adresses écrites en clair dans le texte (https://…, www.…, respektus.com/…).
+// Reçoit du texte déjà échappé. Les liens vers respektus.com restent dans l'onglet (maillage interne),
+// les liens externes s'ouvrent dans un nouvel onglet.
+function linkify(escaped) {
+  return escaped.replace(/\b((?:https?:\/\/|www\.)[^\s<]+|(?:www\.)?respektus\.com\/[^\s<]*)/gi, (m) => {
+    const trail = (m.match(/[.,;:!?)»]+$/) || [''])[0];
+    const url = trail ? m.slice(0, -trail.length) : m;
+    if (!url) return m;
+    const href = /^https?:\/\//i.test(url) ? url : `https://${url.replace(/^www\./i, 'www.').startsWith('www.') ? url : 'www.' + url}`;
+    const internal = /^https?:\/\/(www\.)?respektus\.com/i.test(href);
+    const attrs = internal ? '' : ' target="_blank" rel="noopener"';
+    return `<a href="${href}"${attrs}>${url}</a>${trail}`;
+  });
 }
 
 async function fetchArticles() {
