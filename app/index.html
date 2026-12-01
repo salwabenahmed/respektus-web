@@ -4,58 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Télécharger l'appli RESPEKTUS (gratuite)</title>
-<meta name="description" content="Appli RESPEKTUS gratuite : fiches actifs, recettes de soins naturels et Lia, ton assistante IA.">
+<meta name="description" content="Appli RESPEKTUS gratuite : fiches actifs, recettes de soins naturels et Lia, ton experte beauté et bien-être naturelle.">
 <meta property="og:title" content="Appli RESPEKTUS, gratuite">
-<meta property="og:description" content="Fiches actifs, recettes de soins naturels et Lia, ton assistante IA.">
+<meta property="og:description" content="Fiches actifs, recettes de soins naturels et Lia, ton experte beauté et bien-être naturelle.">
 <style>
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:#f5ede2;color:#1c1c1c;
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#FAF7F2;color:#1a1a1a;
        min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
-  .card{max-width:420px;padding:40px 28px}
-  h1{color:#2c5e3f;font-size:30px;margin:12px 0 6px;letter-spacing:2px}
-  p{color:#555;font-size:17px;margin:0 0 28px}
-  a.btn{display:block;margin:12px 0;padding:16px;border-radius:40px;background:#2c5e3f;color:#f5ede2;
-        text-decoration:none;font-weight:800;font-size:18px}
-  a.btn.alt{background:#e9c46a;color:#1c2a22}
-  .small{font-size:13px;color:#888;margin-top:22px}
+  .card{max-width:420px;padding:40px 24px}
+  .brand{color:#2C5F3F;font-size:32px;font-weight:900;letter-spacing:6px;margin:8px 0 4px}
+  .registered{font-size:14px;vertical-align:super}
+  .tagline{color:#4A7C59;font-size:14px;font-style:italic;letter-spacing:2px;margin:0 0 28px}
+  .free{color:#555;font-size:16px;margin:0 0 24px}
+  a.btn{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0;padding:15px;border-radius:12px;
+        color:#fff;text-decoration:none;font-weight:700;font-size:17px}
+  .apple{background:#1a1a1a}
+  .gplay{background:#2C5F3F}
+  .small{font-size:13px;margin-top:22px}
+  .small a{color:#888}
 </style>
 </head>
 <body>
 <div class="card">
-  <svg width="64" height="64" viewBox="0 0 60 62" aria-hidden="true"><path d="M30 4C44 16 50 30 30 58 10 30 16 16 30 4Z" fill="#2c5e3f"/><path d="M30 51V19M30 27l-6-4m6 4 6-4m-6 11-6-4m6 4 6-4m-6 11-6-3m6 3 6-3" stroke="#f5ede2" stroke-width="1.8" fill="none"/></svg>
-  <h1>RESPEKTUS®</h1>
-  <p>Respecte ta nature, révèle ta beauté.<br>L'appli est gratuite.</p>
-  <a class="btn" id="ios" href="#">Télécharger sur l'App Store</a>
-  <a class="btn alt" id="android" href="#">Télécharger sur Google Play</a>
-  <div class="small"><a href="https://www.respektus.com" style="color:#888">respektus.com</a></div>
+  <svg width="70" height="70" viewBox="0 0 60 60" fill="none" aria-hidden="true"><path d="M30 6 C30 6,52 20,50 40 C48 54,30 56,30 56 C30 56,12 54,10 40 C8 20,30 6,30 6Z" fill="#2C5F3F" opacity="0.15"/><path d="M30 12 C30 12,46 23,44 40 C42 51,30 53,30 53 C30 53,18 51,16 40 C14 23,30 12,30 12Z" fill="#2C5F3F"/><path d="M30 51 L30 19" stroke="#FAF7F2" stroke-width="1.8" stroke-linecap="round"/><path d="M30 27 L24 23" stroke="#FAF7F2" stroke-width="1.1" stroke-linecap="round"/><path d="M30 34 L24 30" stroke="#FAF7F2" stroke-width="1.1" stroke-linecap="round"/><path d="M30 41 L24 38" stroke="#FAF7F2" stroke-width="1.1" stroke-linecap="round"/><path d="M30 27 L36 23" stroke="#FAF7F2" stroke-width="1.1" stroke-linecap="round"/><path d="M30 34 L36 30" stroke="#FAF7F2" stroke-width="1.1" stroke-linecap="round"/><path d="M30 41 L36 38" stroke="#FAF7F2" stroke-width="1.1" stroke-linecap="round"/></svg>
+  <div class="brand">RESPEKTUS<span class="registered">®</span></div>
+  <div class="tagline">Respecte ta nature, révèle ta beauté</div>
+  <p class="free">L'appli est gratuite.</p>
+  <a class="btn apple" id="ios" href="https://apps.apple.com/app/id6771922081">Télécharger sur l'App Store</a>
+  <a class="btn gplay" id="android" href="https://play.google.com/store/apps/details?id=com.respektus.app">Télécharger sur Google Play</a>
+  <div class="small"><a href="https://www.respektus.com">Découvrir le site respektus.com</a></div>
 </div>
 <script>
 (function () {
-  // Canal de provenance : respektus.com/app?src=tiktok (instagram, facebook, youtube, linkedin, pinterest, threads, groupe…)
+  // Réseau d'origine : respektus.com/app?src=tiktok (instagram, facebook, youtube, linkedin, pinterest, threads, groupe…)
   var params = new URLSearchParams(location.search);
   var src = (params.get("src") || "direct").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || "direct";
 
-  // App Store : "ct" = nom de campagne visible dans App Store Connect > Analytics > Sources.
-  // Pour que ct soit comptabilisé, ajouter aussi "pt" = ton Provider Token (App Store Connect > Analytics > Campagnes > générer un lien).
-  var APPLE_PT = ""; // ← colle ici ton Provider Token (ex : "123456789")
+  // App Store : ct = nom de campagne. Coller ici le Provider Token (App Store Connect > Analytics > Campagnes).
+  var APPLE_PT = "";
   var ios = "https://apps.apple.com/app/id6771922081?ct=" + encodeURIComponent(src) + (APPLE_PT ? "&pt=" + APPLE_PT : "") + "&mt=8";
 
-  // Google Play : le paramètre "referrer" apparaît dans Play Console > Acquisition d'utilisateurs > Campagnes UTM.
+  // Google Play : visible dans Play Console > Acquisition > Campagnes UTM.
   var ref = "utm_source=" + src + "&utm_medium=social&utm_campaign=lien_bio";
   var android = "https://play.google.com/store/apps/details?id=com.respektus.app&referrer=" + encodeURIComponent(ref);
 
   document.getElementById("ios").href = ios;
   document.getElementById("android").href = android;
 
-  // Comptage des clics par canal (optionnel) : décommente si tu as un endpoint d'analytics sur ton site.
-  // navigator.sendBeacon && navigator.sendBeacon("/api/clic-app", JSON.stringify({src: src, ua: navigator.userAgent}));
-
-  // Redirection automatique selon le téléphone
+  // Redirection automatique selon le téléphone ; sur ordinateur on affiche les deux boutons.
   var ua = navigator.userAgent || "";
   if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && "ontouchend" in document)) {
     location.replace(ios);
   } else if (/Android/i.test(ua)) {
     location.replace(android);
-  } // sur ordinateur : on affiche les deux boutons
+  }
 })();
 </script>
 </body>
