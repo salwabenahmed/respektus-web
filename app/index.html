@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Télécharger l'appli RESPEKTUS (gratuite)</title>
+<meta name="description" content="Appli RESPEKTUS gratuite : fiches actifs, recettes de soins naturels et Lia, ton assistante IA.">
+<meta property="og:title" content="Appli RESPEKTUS, gratuite">
+<meta property="og:description" content="Fiches actifs, recettes de soins naturels et Lia, ton assistante IA.">
+<style>
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:#f5ede2;color:#1c1c1c;
+       min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
+  .card{max-width:420px;padding:40px 28px}
+  h1{color:#2c5e3f;font-size:30px;margin:12px 0 6px;letter-spacing:2px}
+  p{color:#555;font-size:17px;margin:0 0 28px}
+  a.btn{display:block;margin:12px 0;padding:16px;border-radius:40px;background:#2c5e3f;color:#f5ede2;
+        text-decoration:none;font-weight:800;font-size:18px}
+  a.btn.alt{background:#e9c46a;color:#1c2a22}
+  .small{font-size:13px;color:#888;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="card">
+  <svg width="64" height="64" viewBox="0 0 60 62" aria-hidden="true"><path d="M30 4C44 16 50 30 30 58 10 30 16 16 30 4Z" fill="#2c5e3f"/><path d="M30 51V19M30 27l-6-4m6 4 6-4m-6 11-6-4m6 4 6-4m-6 11-6-3m6 3 6-3" stroke="#f5ede2" stroke-width="1.8" fill="none"/></svg>
+  <h1>RESPEKTUS®</h1>
+  <p>Respecte ta nature, révèle ta beauté.<br>L'appli est gratuite.</p>
+  <a class="btn" id="ios" href="#">Télécharger sur l'App Store</a>
+  <a class="btn alt" id="android" href="#">Télécharger sur Google Play</a>
+  <div class="small"><a href="https://www.respektus.com" style="color:#888">respektus.com</a></div>
+</div>
+<script>
+(function () {
+  // Canal de provenance : respektus.com/app?src=tiktok (instagram, facebook, youtube, linkedin, pinterest, threads, groupe…)
+  var params = new URLSearchParams(location.search);
+  var src = (params.get("src") || "direct").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || "direct";
+
+  // App Store : "ct" = nom de campagne visible dans App Store Connect > Analytics > Sources.
+  // Pour que ct soit comptabilisé, ajouter aussi "pt" = ton Provider Token (App Store Connect > Analytics > Campagnes > générer un lien).
+  var APPLE_PT = ""; // ← colle ici ton Provider Token (ex : "123456789")
+  var ios = "https://apps.apple.com/app/id6771922081?ct=" + encodeURIComponent(src) + (APPLE_PT ? "&pt=" + APPLE_PT : "") + "&mt=8";
+
+  // Google Play : le paramètre "referrer" apparaît dans Play Console > Acquisition d'utilisateurs > Campagnes UTM.
+  var ref = "utm_source=" + src + "&utm_medium=social&utm_campaign=lien_bio";
+  var android = "https://play.google.com/store/apps/details?id=com.respektus.app&referrer=" + encodeURIComponent(ref);
+
+  document.getElementById("ios").href = ios;
+  document.getElementById("android").href = android;
+
+  // Comptage des clics par canal (optionnel) : décommente si tu as un endpoint d'analytics sur ton site.
+  // navigator.sendBeacon && navigator.sendBeacon("/api/clic-app", JSON.stringify({src: src, ua: navigator.userAgent}));
+
+  // Redirection automatique selon le téléphone
+  var ua = navigator.userAgent || "";
+  if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && "ontouchend" in document)) {
+    location.replace(ios);
+  } else if (/Android/i.test(ua)) {
+    location.replace(android);
+  } // sur ordinateur : on affiche les deux boutons
+})();
+</script>
+</body>
+</html>
